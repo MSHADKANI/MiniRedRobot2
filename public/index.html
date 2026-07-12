@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+<meta charset="UTF-8">
+<title>Chat Bot</title>
+</head>
+
+
+<body>
+
+
+<h2>چت بات ابزار</h2>
+
+
+<input id="message" placeholder="سوال خود را بنویس">
+
+<button onclick="sendMessage()">
+ارسال
+</button>
+
+
+<p id="answer"></p>
+
+
+
+<script>
+
+async function sendMessage(){
+
+    let message = document.getElementById("message").value;
+
+
+    let response = await fetch("/chat",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+            message:message
+        })
+
+    });
+
+
+    let data = await response.json();
+
+
+    document.getElementById("answer").innerHTML=data.answer;
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>
